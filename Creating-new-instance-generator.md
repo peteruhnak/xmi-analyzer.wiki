@@ -52,21 +52,30 @@ For this snippet several calls will be made
 * `addReference: aDependency to: aClient name: 'client'`
 * `addReference: aDependency to: aSupplier name: 'supplier'`
 
+the attributes are:
+
 * `aDependency` is an instance of a class representing 'uml:Dependency' (the name is determined by `classNameFor:type:`)
 * `aClient` (`aSupplier`) are instances of objects that are referenced by the `xmi:idref` — the reference is automatically resolved by the tool, so you are working directly with the instances
 * `aName` will be `client` or `supplier` depending on the currently processed element
 
-For the comment, two more calls are made.
+For the comment, three more calls are made.
 
-`setReference: aChild = 'body of the comment' to: aParent = aFamixComment name: #body`
+1. `setReference: aChild = 'body of the comment' to: aParent = aFamixComment name: #body`
 
 Then you can set the value to the appropriate place for famix comment,
 
-the second call is
+2. `addReference: aChild = aFamixComment to: aParent = aDependency name: #ownedElement`
 
-`setReference: aChild = aFamixComment to: aParent = aDependency name: #owner`
+This is the same as the `client`/`supplier` earlier.
 
-This is automatic call for all child nodes with the reference to the parent, so you could for example
+and the third call is
+
+`setReference: aChild = aDependency to: aParent = aFamixComment name: aName = #owner`
+
+This is automatic call that enables the user to set an explicit reference to the owner from the child node.
+Don't be confused by the naming — in XML the Dependency is the parent element of the Comment, however there the names refer to who the owner of the attribute is and who is the referenced target.
+
+You can use this call (where `name = #owner`) to set some more abstract connections, e.g.
 
 ```st
 	aName = #owner
@@ -74,8 +83,3 @@ This is automatic call for all child nodes with the reference to the parent, so 
 ```
 
 If you want to customize the `#owner` selector, then subclass the `ownerReference` method.
-
-
-
-
-
