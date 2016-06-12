@@ -35,7 +35,7 @@ An example is provided at the end.
 
 This is a collection-oriented alternative to the above. The difference is that the multiplicity is unbounded or unknown.
 
-As a rule of thumb for child nodes, `addReference` will be called, and for attributes `setReference`, unless the attribute has been deemed multivalued by the type inference.
+As a rule of thumb: for child nodes `addReference` will be called, and for attributes `setReference`, unless the attribute has been deemed multivalued by the type inference.
 
 ### Example
 
