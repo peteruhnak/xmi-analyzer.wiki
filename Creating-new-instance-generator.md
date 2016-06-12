@@ -27,7 +27,7 @@ If you return `nil`, then the element and the children will not be processed (go
 
 This method is called for connecting generally non-collection values.
 
-In UML terms, `aParent` has an attribute called `aName` with multiplicity `1` or `0..1`, and `aChild` as the target value.
+In UML terms, `aParent` has an attribute called `aName` with multiplicity `1` or `0..1`, and `aChild` as the target value. Note also that an attribute can be represented in XMI as both an XML attribute, and as an XML element.
 
 An example is provided at the end.
 
