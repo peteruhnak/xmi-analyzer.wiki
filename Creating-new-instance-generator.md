@@ -49,8 +49,8 @@ As a rule of thumb: for child nodes `addReference` will be called, and for attri
 
 For this snippet several calls will be made
 
-`addReference: aDependency to: aClient name: 'client'`
-`addReference: aDependency to: aSupplier name: 'supplier'`
+* `addReference: aDependency to: aClient name: 'client'`
+* `addReference: aDependency to: aSupplier name: 'supplier'`
 
 * `aDependency` is an instance of a class representing 'uml:Dependency' (the name is determined by `classNameFor:type:`)
 * `aClient` (`aSupplier`) are instances of objects that are referenced by the `xmi:idref` — the reference is automatically resolved by the tool, so you are working directly with the instances
