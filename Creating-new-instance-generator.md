@@ -17,7 +17,7 @@ And then run the instantiating analyzer and fill in the code as it will fail.
 
 This method processes XMI attributes; for now the most important is `xmi:id`, which contains the element's id, so you should set the id to the instance.
 
-### `classNameFor: anElementName type: aTypeName
+### `classNameFor: anElementName type: aTypeName`
 
 This method should return the class name of the appropriate instance; the type name refers to `xmi:type` of the element, e.g. for `<packagedElement xmi:type="uml:Class" ...>` the arguments will be `anElementName = 'packagedElement'` and `aTypeName = 'uml:Class'`.
 
@@ -60,12 +60,20 @@ For the comment, two more calls are made.
 
 `setReference: aChild = 'body of the comment' to: aParent = aFamixComment name: #body`
 
-Then you can set the value to the appropriate place for famix comment, e.g.
+Then you can set the value to the appropriate place for famix comment,
 
+the second call is
+
+`setReference: aChild = aFamixComment to: aParent = aDependency name: #owner`
+
+This is automatic call for all child nodes with the reference to the parent, so you could for example
+
+```st
+	aName = #owner
+		ifTrue: [ ^ aParent mooseModel: aChild mooseModel ].
 ```
-((aParent isKindOf: FAMIXComment) and: [ aName = #body ])
-		ifTrue: [ ^ aParent content: aChild ].
 
+If you want to customize the `#owner` selector, then subclass the `ownerReference` method.
 
 
 
